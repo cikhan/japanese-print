@@ -607,29 +607,19 @@
     return chosen.map(function (i) { return arr[i]; });
   }
   function derange(list, original, rng) {
-    var out = shuffle(list, rng);
-    var n = out.length;
-    for (var pass = 0; pass < 3; pass++) {
-      var fixed = false;
-      for (var i = 0; i < n; i++) {
-        if (out[i] === original[i]) {
-          fixed = true;
-          for (var t = 0; t < n * 2; t++) {
-            var j = Math.floor(rng() * n);
-            if (j === i) continue;
-            if (out[j] === original[i] || out[i] === original[j]) continue;
-            var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
-            break;
-          }
-        }
-      }
-      if (!fixed) break;
+    var n = list.length;
+    if (n < 2) return list.slice();
+    for (var t = 0; t < 40; t++) {
+      var out = shuffle(list, rng);
+      var same = false;
+      for (var i = 0; i < n; i++) { if (out[i] === original[i]) { same = true; break; } }
+      if (!same) return out;
     }
-    if (out.some(function (x, i) { return x === original[i]; })) {
-      var rot = out.slice(1).concat(out.slice(0, 1));
-      if (!rot.some(function (x, i) { return x === original[i]; })) out = rot;
-    }
-    return out;
+    /* 마지막 안전장치: 한 칸씩 돌리면 같은 자리가 하나도 생기지 않는다 */
+    var rot = list.slice(1).concat(list.slice(0, 1));
+    var ok = true;
+    for (var j = 0; j < n; j++) { if (rot[j] === original[j]) { ok = false; break; } }
+    return ok ? rot : list.slice();
   }
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1124,7 +1114,15 @@
     var sel = shuffle(pickOrdered(all, 8, rng), rng);
     var read = sel.slice(0, 4);
     var quiz = sel.slice(4, 8);
-    var blankIdx = quiz.map(function (p) { return Math.floor(rng() * Array.from(p.w).length); });
+    var blankIdx = quiz.map(function (p) {
+      /* 작은 가나(ゃ·ゅ·ょ·っ)는 빈칸으로 내지 않는다 — 글자 하나를 통째로 쓰는 빈칸이라 작은 가나가 빠지면 읽을 수 없다 */
+      var small = 'ゃゅょっぁぃぅぇぉ';
+      var chars = Array.from(p.w);
+      var cand = [];
+      chars.forEach(function (ch, i) { if (small.indexOf(ch) < 0) cand.push(i); });
+      if (!cand.length) cand = chars.map(function (_, i) { return i; });
+      return cand[Math.floor(rng() * cand.length)];
+    });
 
     var sections = [];
     sections.push({
