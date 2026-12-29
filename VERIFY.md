@@ -53,3 +53,13 @@
 - 라이브 페이지를 실제 Chromium으로 열어 확인: 제목 `우리 아이 일본어 프린트 · A4 일본어 학습지 만들기`, 단계 5개, 기본 1단계 あ·か行 · 칩 6개 · 섹션 4개, 시리즈 링크 3개, `Noto Sans JP` 로드, 콘솔 에러 0. 2단계 전환 시 보기 예시 동그라미 1개 / 문제 카드 동그라미 0개 / 글자 찾기 보기 표시 1개 / 빈칸 4개 모두 빈 상태, 자동 축소 없음(`transform: none`).
 - `README.md`·`VERIFY.md`·`previews/` PNG·PDF 모두 HTTP 200.
 - 기존 시리즈 `cikhan/hangul-print`, `cikhan/english-print`, `cikhan/korea-history`는 수정하지 않음.
+
+## 8. 하단 상호 링크 통일 (2026-12-29)
+- 화면 맨 아래(100vh 앱 레이아웃의 하단 고정 바)에 공통 `site-footer` 추가: `함께 보면 좋아요` + 이 사이트를 뺀 나머지 4개 프린트 사이트 칩 링크(새 창 · `rel="noopener"`), 자기 자신 링크 0개. 데스크톱에서는 스크롤 없이, 휴대폰에서는 문서 맨 아래에서 보임.
+- 이전 `.canvas-hint`의 부분 링크 줄(`함께 쓰면 좋아요 · …`)은 제거(하단 바와 중복 방지, 인쇄 팁 문장은 유지).
+- 인쇄 숨김: `@media print { .site-footer { display: none !important; } }` + 기존 인쇄 숨김 선택자에 `.site-footer` 추가.
+- 라이브 검증(Playwright, https://cikhan.github.io/japanese-print):
+  - 1280×800 · 390×844 모두 하단 링크 4개 href 정확 일치 · 자기 링크 0 · 가로 넘침 0 · 콘솔 에러 0
+  - 데스크톱 1280px에서 하단 바가 뷰포트 맨 아래(rect bottom = 800 = 뷰포트 높이)에 고정되어 보임
+  - 인쇄 미디어에서 `.site-footer` display `none`; `.paper` 710×1036px·자동 축소 없음·A4 PDF 1쪽(변경 전과 동일, 594.96×841.92pt)
+- 커밋 `8e090fbf623ae00482ac213169d40738d9e491e8` · 라이브 HTML SHA-256 `2d3933f13ba9000a35211b4ffa35cf6d0acd9df5669dab7c3ec544ae9b4cf6fc` = 로컬 `drafts/japanese-print/index.html`과 동일 · HTTP 200
