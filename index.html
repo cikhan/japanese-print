@@ -435,12 +435,28 @@
     .preview-bar { font-size: 11px; }
   }
 
+  /* ---------- 하단: 자매 학습지 링크 ---------- */
+  .site-footer {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+    gap: 5px 10px; padding: 7px 14px; background: #FFFCF7; border-top: 1.5px solid var(--line);
+    font-size: 12px; line-height: 1.4; color: var(--muted);
+  }
+  .site-footer .sf-label { font-weight: 800; color: #6B645A; white-space: nowrap; }
+  .site-footer .sf-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; }
+  .site-footer a {
+    display: inline-block; font-size: 11.5px; font-weight: 700; color: #5B4A52; text-decoration: none; white-space: nowrap;
+    background: #FBF3F5; border: 1.5px solid #F1D6DD; border-radius: 999px; padding: 3px 9px;
+    transition: background .12s, border-color .12s;
+  }
+  .site-footer a:hover { background: #FCE7EC; border-color: #E9B9C6; }
+  @media print { .site-footer { display: none !important; } }
+
   /* ---------- 인쇄: A4 세로 1장만 깔끔하게 ---------- */
   @media print {
     @page { size: A4 portrait; margin: 10mm; }
     html, body { background: #fff !important; height: auto !important; overflow: visible !important; }
     .app { display: block !important; height: auto !important; overflow: visible !important; }
-    .topbar, aside, .preview-bar, .canvas-hint, .toast, .series-nav { display: none !important; }
+    .topbar, aside, .preview-bar, .canvas-hint, .toast, .series-nav, .site-footer { display: none !important; }
     .main { display: block !important; }
     .canvas { display: block !important; background: none !important; background-image: none !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
     .paper-frame { width: auto !important; height: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
@@ -536,11 +552,20 @@
         </article>
       </div>
       <div class="canvas-hint">
-        💡 인쇄 창에서 ‘PDF로 저장’을 고르면 A4 PDF 파일로도 저장돼요. 색이 그대로 나오도록 ‘배경 그래픽’이 켜져 있는지 확인해 주세요.<br>
-        함께 쓰면 좋아요 · <a href="https://cikhan.github.io/hangul-print/" target="_blank" rel="noopener">📘 한글 프린트</a> · <a href="https://cikhan.github.io/english-print/" target="_blank" rel="noopener">🔤 영어 프린트</a> · <a href="https://cikhan.github.io/korea-history/" target="_blank" rel="noopener">🏛 한국사 놀이터</a>
+        💡 인쇄 창에서 ‘PDF로 저장’을 고르면 A4 PDF 파일로도 저장돼요. 색이 그대로 나오도록 ‘배경 그래픽’이 켜져 있는지 확인해 주세요.
       </div>
     </section>
   </div>
+
+  <footer class="site-footer" aria-label="자매 학습지">
+    <span class="sf-label">함께 보면 좋아요</span>
+    <nav class="sf-links" aria-label="다른 프린트 사이트">
+      <a href="https://cikhan.github.io/hangul-print/" target="_blank" rel="noopener">📘 한글 프린트</a>
+      <a href="https://cikhan.github.io/english-print/" target="_blank" rel="noopener">🔤 영어 프린트</a>
+      <a href="https://cikhan.github.io/hanja-print/" target="_blank" rel="noopener">✍️ 한자 프린트</a>
+      <a href="https://cikhan.github.io/korea-history/" target="_blank" rel="noopener">🏛 한국사 놀이터</a>
+    </nav>
+  </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
 

@@ -35,7 +35,7 @@
 - **발음 · 뜻 힌트**: 한국어 발음·로마자와 낱말 뜻을 켜고 끄기(끄면 읽기 연습용).
 - **🔄 같은 단계 새 문제 뽑기**: 글자·낱말·그림·빈칸 위치가 새로 섞여요(인쇄 전 매번 다른 학습지).
 - **정답**: A4 맨 아래 작은 글씨로 정답 줄이 들어가요. 문제 칸(빈칸)에는 정답이 미리 채워지지 않아요.
-- **자매 학습지 링크**: 위쪽(휴대폰에서는 아래쪽)에 `한글 프린트`(https://cikhan.github.io/hangul-print/) · `영어 프린트`(https://cikhan.github.io/english-print/) · `한국사 놀이터`(https://cikhan.github.io/korea-history/)로 가는 링크가 있어요. 인쇄에는 나오지 않아요.
+- **자매 학습지 링크**: 화면 맨 아래에 이 사이트를 뺀 나머지 4개 — `한글 프린트`(https://cikhan.github.io/hangul-print/) · `영어 프린트`(https://cikhan.github.io/english-print/) · `한자 프린트`(https://cikhan.github.io/hanja-print/) · `한국사 놀이터`(https://cikhan.github.io/korea-history/) — 로 가는 링크가 있어요. 위쪽에도 `한글 프린트` · `영어 프린트` · `한국사 놀이터` 바로가기가 있어요. 인쇄에는 나오지 않아요.
 
 ## 참고
 - **원고지 4칸 격자**: 한 칸을 가로·세로 점선 십자로 나눈 칸에 글자를 한 자씩 써요. 한 줄은 `보기 1 + 진한 점선 1 + 연한 점선 1 + 빈칸 4` = 7칸이에요.
