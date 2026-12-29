@@ -44,5 +44,12 @@
 - `Noto Sans JP` 로드·적용 확인(`document.fonts.check` + `.i-kana` computed font).
 - 폭 1440·1280·1024·900·820·768·600·430·390·360px 모두 가로 넘침 0, 콘솔 에러 0. 760px 이하에서 상단 시리즈 링크를 숨기고 아래 안내에 표시.
 
-## 7. 배포 확인
-- (푸시·Pages 후 갱신 예정)
+## 7. 배포 확인 (2026-12-29)
+- GitHub 저장소: https://github.com/cikhan/japanese-print — public, 기본 브랜치 `main`, 첫 커밋 `7bfd4d3`("우리 아이 일본어 프린트 학습지 웹앱 추가")
+- 업로드 파일 20개: `index.html`(75,178B) · `README.md` · `VERIFY.md` · `previews/` 16개(최대 파일 385KB)
+- GitHub Pages: `main` / `/ (root)`, `build_type: legacy`, 상태 **`built`**, 빌드 커밋 `7bfd4d3` (창일님이 설정 화면에서 켬 — API `POST /pages`는 403 `Resource not accessible by integration`으로 막혀 1회 시도 후 중단)
+- 라이브 URL **https://cikhan.github.io/japanese-print/** → **HTTP 200** (75,178B)
+- 서빙된 HTML SHA-256 `665d3b5fd7731c28b27ee18fb9868ea4adb1b716cd7f48ee5377cd5cde338275` = 로컬 `drafts/japanese-print/index.html`과 **동일**
+- 라이브 페이지를 실제 Chromium으로 열어 확인: 제목 `우리 아이 일본어 프린트 · A4 일본어 학습지 만들기`, 단계 5개, 기본 1단계 あ·か行 · 칩 6개 · 섹션 4개, 시리즈 링크 3개, `Noto Sans JP` 로드, 콘솔 에러 0. 2단계 전환 시 보기 예시 동그라미 1개 / 문제 카드 동그라미 0개 / 글자 찾기 보기 표시 1개 / 빈칸 4개 모두 빈 상태, 자동 축소 없음(`transform: none`).
+- `README.md`·`VERIFY.md`·`previews/` PNG·PDF 모두 HTTP 200.
+- 기존 시리즈 `cikhan/hangul-print`, `cikhan/english-print`, `cikhan/korea-history`는 수정하지 않음.
